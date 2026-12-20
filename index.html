@@ -1,172 +1,457 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boda Aníbal y Sabina</title>
-    <!-- Fuentes Ultra Elegantes -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <!-- Iconos FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aníbal &amp; Sabina — 6 de agosto de 2027</title>
+  <meta name="description" content="Invitación de boda de Aníbal y Sabina. 6 de agosto de 2027 en Puerto de la Cruz, Tenerife.">
+
+  <!-- Tipografías editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-locked">
 
-    <!-- Pantalla Inicial: El Sobre Real -->
-    <div id="envelope-screen">
-        <div class="envelope-container">
-            <img src="img/sello.png" alt="Sello A&S" class="seal-image" id="open-seal">
-            <p class="envelope-text">Haz clic en el sello para abrir</p>
+  <!-- ================= SOBRE DESPLEGABLE (CSS PURO) ================= -->
+  <section class="envelope-stage" id="envelope-stage" aria-label="Sobre de la invitación">
+    <p class="stage-eyebrow">Tienen una invitación</p>
+
+    <div class="env" id="env">
+      <div class="env-back"></div>
+
+      <div class="env-letter" aria-hidden="true">
+        <div class="env-letter-border">
+          <img src="img/logo.png" alt="" class="env-letter-logo">
+          <p class="env-letter-names">Aníbal <span>&amp;</span> Sabina</p>
+          <p class="env-letter-date">6 de agosto de 2027</p>
         </div>
+      </div>
+
+      <div class="env-pocket-left"></div>
+      <div class="env-pocket-right"></div>
+      <div class="env-pocket-bottom"></div>
+
+      <div class="env-flap">
+        <div class="env-flap-outer"></div>
+        <div class="env-flap-inner"></div>
+      </div>
+
+      <button class="env-seal" id="open-seal" type="button" aria-label="Tocar el sello para abrir la invitación">
+        <img src="img/logo.png" alt="Monograma A&amp;S">
+      </button>
     </div>
 
-    <!-- Animación del Avión -->
-    <div id="plane-transition">
-        <i class="fa-solid fa-plane plane-icon"></i>
-    </div>
+    <p class="stage-hint" id="stage-hint">Toquen el sello para abrir</p>
+  </section>
 
-    <!-- Contenido Principal -->
-    <div id="main-content" class="hidden">
-        
-        <!-- Cabecera / Hero -->
-        <header id="hero">
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <img src="img/logo.png" alt="Logo A&S" class="hero-logo">
-                <p class="boarding-pass">¡Vas a embarcar en el vuelo con destino a la celebración de nuestra boda!</p>
-                <h1>Aníbal & Sabina</h1>
+  <!-- ================= INVITACIÓN PRINCIPAL ================= -->
+  <main class="page" id="page" hidden>
+
+    <!-- HERO CON VÍDEO DEL TEIDE EN BUCLE -->
+    <header class="hero" id="inicio">
+      <video
+        class="hero-video"
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="img/foto_teide_baranda.jpg"
+        aria-hidden="true"
+      >
+        <source src="video/clip_teide.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <img src="img/logo.png" alt="Monograma Aníbal y Sabina" class="hero-logo">
+        <p class="eyebrow light">Nos casamos</p>
+        <h1>Aníbal <span>&amp;</span> Sabina</h1>
+        <p class="hero-date">Viernes, 6 de agosto de 2027</p>
+        <p class="hero-place">Puerto de la Cruz, Tenerife</p>
+
+        <div class="countdown" id="wedding-countdown" aria-label="Cuenta atrás para la boda">
+          <div class="cd-item"><b id="w-days">00</b><span>Días</span></div>
+          <div class="cd-item"><b id="w-hours">00</b><span>Horas</span></div>
+          <div class="cd-item"><b id="w-mins">00</b><span>Min</span></div>
+          <div class="cd-item"><b id="w-secs">00</b><span>Seg</span></div>
+        </div>
+
+        <a class="scroll-cue" href="#bienvenida" aria-label="Deslizar para ver la invitación">
+          <svg width="20" height="30" viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M10 2v24M3 19l7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- BIENVENIDA -->
+    <section class="section bg-cream intro-section" id="bienvenida">
+      <div class="wrap narrow reveal">
+        <svg class="botanical-divider" viewBox="0 0 120 24" fill="none" aria-hidden="true">
+          <path d="M4 12h44M72 12h44" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M60 4c-3.5 4-3.5 12 0 16 3.5-4 3.5-12 0-16Z" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M52 12c2.5-3 5.5-3 8 0-2.5 3-5.5 3-8 0ZM68 12c-2.5-3-5.5-3-8 0 2.5 3 5.5 3 8 0Z" stroke="currentColor" stroke-width="0.9"/>
+        </svg>
+        <p class="lead">
+          Queremos que estén a nuestro lado el día en que empieza nuestra vida juntos.
+          Será una tarde de iglesia, mar, buena mesa y baile, y nada sería igual sin ustedes.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROGRAMA Y LUGARES UNIFICADOS EN LÍNEA DE TIEMPO -->
+    <section class="section bg-white" id="programa">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">El gran día</p>
+          <h2>Programa y lugares</h2>
+          <p class="section-sub">Todo lo que necesitan saber para acompañarnos paso a paso.</p>
+        </div>
+
+        <ol class="editorial-timeline">
+
+          <!-- 1. CEREMONIA -->
+          <li class="tl-step reveal">
+            <div class="tl-marker">
+              <span class="tl-time">16:30<small>h</small></span>
             </div>
-            <!-- Elemento decorativo floral sutil -->
-            <div class="floral-deco floral-top">🌿 🌸 🌿</div>
-        </header>
+            <article class="tl-card">
+              <div class="tl-media">
+                <img src="img/foto_iglesia_exterior.jpg" alt="Parroquia de Nuestra Señora de los Dolores y San Felipe" loading="lazy">
+              </div>
+              <div class="tl-body">
+                <span class="tl-tag">Ceremonia religiosa</span>
+                <h3>Parroquia de Ntra. Sra. de los Dolores y San Felipe</h3>
+                <p>
+                  Iglesia de El Tejar, Plaza de San Felipe, Puerto de la Cruz.
+                  Les pedimos, por favor, llegar con <strong>15 o 20 minutos de antelación</strong> para poder acomodarse con tranquilidad antes de la entrada.
+                </p>
+                <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parroquia+de+Nuestra+Se%C3%B1ora+de+los+Dolores+y+San+Felipe+Puerto+de+la+Cruz">
+                  Cómo llegar a la iglesia
+                </a>
+              </div>
+            </article>
+          </li>
 
-        <!-- Fecha y Cuenta Atrás Boda -->
-        <section class="section countdown-section bg-light-beige">
-            <div class="floral-deco floral-subtle">✨ 🍾 ✨</div>
-            <h2>21 de Agosto de 2027</h2>
-            <p class="subtitle">La cuenta atrás ha comenzado</p>
-            <div class="countdown-container" id="wedding-countdown">
-                <div class="time-box"><span id="w-days">00</span><p>Días</p></div>
-                <div class="time-box"><span id="w-hours">00</span><p>Horas</p></div>
-                <div class="time-box"><span id="w-mins">00</span><p>Minutos</p></div>
-                <div class="time-box"><span id="w-secs">00</span><p>Segundos</p></div>
+          <!-- BLOQUE INTERMEDIO: TRASLADO Y APARCAMIENTO -->
+          <li class="tl-step tl-step--note reveal">
+            <div class="tl-marker tl-marker--icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M5 17h14M6 17l1.5-6.5A2 2 0 0 1 9.45 9h5.1a2 2 0 0 1 1.95 1.5L18 17M7 17v2m10-2v2M8.5 13h.01M15.5 13h.01"/>
+              </svg>
             </div>
-        </section>
-
-        <!-- Ubicación con foto del Hotel -->
-        <section class="section location-section bg-white">
-            <h2>El Destino</h2>
-            <p class="hotel-name">Precise Resort Puerto de la Cruz</p>
-            
-            <div class="hotel-image-container">
-                <img src="img/precise_resort_dron.jpg" alt="Precise Resort" class="hotel-img">
+            <div class="tl-note-box">
+              <span class="tl-tag">Traslado y aparcamiento</span>
+              <h3>De la iglesia al hotel sin preocupaciones</h3>
+              <p>
+                Al finalizar la ceremonia nos trasladaremos al hotel para celebrar el cóctel.
+                Para evitar problemas de aparcamiento en la zona, les recomendamos dejar el coche en el
+                <strong>Parking del Centro Comercial Martiánez</strong>, situado a pocos minutos caminando del Meliá Costa Atlantis.
+              </p>
+              <a class="btn btn-text" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Pir%C3%A1mides+de+Marti%C3%A1nez+Puerto+de+la+Cruz">
+                Ver parking C.C. Martiánez en Maps →
+              </a>
             </div>
+          </li>
 
-            <a href="https://maps.app.goo.gl/cYu7taVkocTxMrYm8" target="_blank" class="btn btn-gold">
-                <i class="fa-solid fa-location-dot"></i> Ver Ubicación
-            </a>
-        </section>
-
-        <!-- Itinerario de Vuelo (Cronología) -->
-        <section class="section itinerary-section bg-light-beige">
-            <h2>Itinerario de Vuelo</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fa-solid fa-bell-concierge"></i></div>
-                    <div class="timeline-content">
-                        <h3>17:30 - Recepción</h3>
-                        <p>Llegada al hotel y bienvenida hacia la ceremonia.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fa-solid fa-rings-wedding"></i></div>
-                    <div class="timeline-content">
-                        <h3>18:00 - Ceremonia Civil</h3>
-                        <p>El momento del "Sí, quiero".</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fa-solid fa-camera"></i></div>
-                    <div class="timeline-content">
-                        <h3>18:30 - Sesión de Fotos</h3>
-                        <p>Inmortalizando el momento con ustedes.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fa-solid fa-martini-glass-empty"></i></div>
-                    <div class="timeline-content">
-                        <h3>19:00 - Cocktail</h3>
-                        <p>Aperitivos y brindis para calentar motores.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fa-solid fa-music"></i></div>
-                    <div class="timeline-content">
-                        <h3>21:00 - Baile y Barra Libre</h3>
-                        <p>3 horas de fiesta ininterrumpida.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-icon"><i class="fa-solid fa-moon"></i></div>
-                    <div class="timeline-content">
-                        <h3>00:00 - Fin de Fiesta</h3>
-                        <p>Aterrizaje del evento y descanso.</p>
-                    </div>
-                </div>
+          <!-- 2. GRAN CÓCTEL -->
+          <li class="tl-step reveal">
+            <div class="tl-marker">
+              <span class="tl-time">19:00<small>h</small></span>
             </div>
-            <div class="floral-deco floral-subtle" style="margin-top: 40px;">🥂 ✨ 🥂</div>
-        </section>
+            <article class="tl-card tl-card--vertical-media">
+              <div class="tl-media tl-media--portrait">
+                <img src="img/foto_hotel_terraza.jpg" alt="Terraza del Hotel Meliá Costa Atlantis Tenerife" loading="lazy">
+              </div>
+              <div class="tl-body">
+                <span class="tl-tag">Gran Cóctel frente al mar</span>
+                <h3>Hotel Meliá Costa Atlantis Tenerife</h3>
+                <p>
+                  Avda. Venezuela, 15, Puerto de la Cruz. Disfrutaremos de dos horas de cóctel al aire libre mientras cae el atardecer.
+                  Les agradeceríamos llegar un poco antes de las 19:00 h para no perderse ningún detalle.
+                </p>
+                <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Meli%C3%A1+Costa+Atlantis+Tenerife+Puerto+de+la+Cruz">
+                  Cómo llegar al hotel
+                </a>
+              </div>
+            </article>
+          </li>
 
-        <!-- Galería de Fotos -->
-        <section class="section gallery-section bg-white">
-            <h2>Nuestra Aventura</h2>
-            <div class="gallery-grid">
-                <img src="img/galeria1.jpg" alt="Aníbal y Sabina 1">
-                <img src="img/galeria2.jpg" alt="Aníbal y Sabina 2">
-                <img src="img/galeria3.jpg" alt="Aníbal y Sabina 3">
+          <!-- 3. FIESTA -->
+          <li class="tl-step reveal">
+            <div class="tl-marker">
+              <span class="tl-time">21:00<small>h</small></span>
             </div>
-        </section>
+            <article class="tl-card">
+              <div class="tl-media">
+                <img src="img/foto_fiesta.jpg" alt="Fiesta y barra libre" loading="lazy">
+              </div>
+              <div class="tl-body">
+                <span class="tl-tag">Fiesta y barra libre · hasta las 00:00 h</span>
+                <h3>A bailar todo lo que puedan</h3>
+                <p>
+                  Pasaremos a la sala de fiesta para nuestro primer baile y tres horas de música, DJ, brindis y muchas sorpresas.
+                  ¡Traigan las mejores ganas de celebrar!
+                </p>
+              </div>
+            </article>
+          </li>
 
-        <!-- Sección de Regalos -->
-        <section class="section gift-section bg-light-beige">
-            <i class="fa-solid fa-gift gift-icon"></i>
-            <h2>Mesa de Regalos</h2>
-            <p class="gift-text">Su presencia y sus ganas de fiesta son nuestro mejor regalo. <br>Sin embargo, si desean tener un detallito para ayudarnos a construir nuestra nueva aventura, hemos habilitado la siguiente opción:</p>
-            <div class="bizum-box">
-                <p><strong>Bizum:</strong> 640 263 014</p>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SEPARADOR ATMOSFÉRICO CON CLIP DE PLAYA EN BUCLE -->
+    <section class="video-interlude" aria-label="Clip de preboda en la playa">
+      <video
+        class="interlude-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="img/foto_playa_subida.jpg"
+        aria-hidden="true"
+      >
+        <source src="video/clip_playa.mp4" type="video/mp4">
+      </video>
+      <div class="interlude-overlay"></div>
+      <div class="interlude-content reveal">
+        <p class="interlude-quote">«Casi nueve años de historia, mil caminos recorridos y toda una vida por delante»</p>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="section bg-cream" id="dresscode">
+      <div class="wrap narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Etiqueta</p>
+          <h2>Código de vestimenta</h2>
+          <p class="section-sub">Elegante y fresco para disfrutar de una tarde de agosto junto al mar.</p>
+        </div>
+
+        <div class="dress-grid reveal">
+          <article class="dress-card">
+            <div class="dress-icon" aria-hidden="true">
+              <!-- Silueta minimalista de vestido -->
+              <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 12l4 10h8l4-10"/>
+                <path d="M24 12c-3 2-4 6-3 10l7 10h8l7-10c1-4 0-8-3-10"/>
+                <path d="M28 32L14 68c6 3 12 4 18 4s12-1 18-4L36 32"/>
+                <path d="M26 32h12"/>
+              </svg>
             </div>
-            <p class="thank-you">¡Mil gracias de corazón!</p>
-        </section>
-
-        <!-- Sección de Confirmación (RSVP) -->
-        <section class="section rsvp-section bg-white">
-            <h2>Confirmar Asistencia</h2>
-            <p>Es muy importante que nos confirmen su asistencia con suficiente antelación para organizar todos los detalles con mimo.</p>
-            <a href="https://forms.gle/zqhuzWmgE44ovJft5" target="_blank" class="btn btn-olive">
-                <i class="fa-solid fa-check"></i> Formulario de Confirmación
-            </a>
-            
-            <div class="rsvp-deadline">
-                <p class="deadline-text">Fecha límite para confirmar:</p>
-                <div class="countdown-container small-countdown" id="rsvp-countdown">
-                    <div class="time-box"><span id="r-days">00</span><p>D</p></div>
-                    <div class="time-box"><span id="r-hours">00</span><p>H</p></div>
-                    <div class="time-box"><span id="r-mins">00</span><p>M</p></div>
-                    <div class="time-box"><span id="r-secs">00</span><p>S</p></div>
-                </div>
+            <h3>Para ellas</h3>
+            <div class="swatch-rule">
+              <span class="swatch swatch--white" aria-hidden="true"></span>
+              <span>Blanco y marfil reservados para la novia</span>
             </div>
-        </section>
+            <p>
+              Les pedimos amablemente evitar el blanco y tonos muy similares.
+              Al celebrarse el cóctel en exterior en pleno agosto, recomendamos tejidos ligeros y calzado cómodo.
+            </p>
+          </article>
 
-        <!-- Footer -->
-        <footer>
-            <img src="img/logo.png" alt="Logo A&S" class="footer-logo-img">
-            <p>MUCHAS GRACIAS, LES ESPERAMOS</p>
-        </footer>
+          <article class="dress-card">
+            <div class="dress-icon" aria-hidden="true">
+              <!-- Silueta minimalista de traje -->
+              <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 14l8 16 8-16"/>
+                <path d="M24 14l-10 6-4 28h10l2-18v38h20V30l2 18h10l-4-28-10-6"/>
+                <path d="M32 30v38"/>
+                <path d="M28 22l4 4 4-4"/>
+              </svg>
+            </div>
+            <h3>Para ellos</h3>
+            <div class="swatch-rule">
+              <span class="swatch swatch--beige" aria-hidden="true"></span>
+              <span>Traje beige / arena reservado para el novio</span>
+            </div>
+            <p>
+              El novio llevará traje en tono beige, por lo que les pedimos evitar trajes de ese color.
+              Cualquier otro tono de traje o conjunto elegante será perfecto.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    </div>
+    <!-- GALERÍA DE PREBODA Y PEDIDA -->
+    <section class="section bg-white" id="galeria">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Nuestros momentos</p>
+          <h2>Un adelanto de nuestra historia</h2>
+        </div>
 
-    <!-- JS -->
-    <script src="js/main.js"></script>
+        <div class="gallery-grid reveal">
+          <figure class="gallery-item gallery-item--wide">
+            <img src="img/foto_teide_baranda.jpg" alt="Aníbal y Sabina en el Teide" loading="lazy">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/foto_teide_carretera.jpg" alt="Aníbal y Sabina en la carretera del Teide" loading="lazy">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/foto_arbol_frente.jpg" alt="Aníbal y Sabina en el pinar" loading="lazy">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/foto_playa_subida.jpg" alt="Aníbal y Sabina en la playa" loading="lazy">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria1.jpg" alt="Recuerdo de la pedida de mano" loading="lazy">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria2.jpg" alt="Aníbal y Sabina juntos" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALOJAMIENTO Y DETALLES / REGALOS -->
+    <section class="section bg-cream" id="detalles">
+      <div class="wrap">
+        <div class="info-grid">
+
+          <!-- ALOJAMIENTO -->
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14M3 21h18M9 21v-4h6v4M8 9h2m4 0h2M8 13h2m4 0h2"/>
+              </svg>
+            </div>
+            <p class="eyebrow">Alojamiento</p>
+            <h3>Tarifa especial en el hotel</h3>
+            <p>
+              El <strong>Hotel Meliá Costa Atlantis</strong> ofrece tarifas especiales de alojamiento para los invitados de nuestra boda.
+              Si tienen pensado quedarse a dormir esa noche, por favor indíquenlo en el formulario de confirmación o avísennos directamente para gestionárselo.
+            </p>
+          </article>
+
+          <!-- REGALOS / BIZUM ESCONDIDO -->
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="3" y="8" width="18" height="4" rx="1"/>
+                <path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+                <path d="M12 8c0-2.5-2-4-3.8-4A2.2 2.2 0 0 0 6 6.2C6 7.5 7.5 8 12 8Zm0 0c0-2.5 2-4 3.8-4A2.2 2.2 0 0 1 18 6.2C18 7.5 16.5 8 12 8Z"/>
+              </svg>
+            </div>
+            <p class="eyebrow">Un detalle</p>
+            <h3>Su presencia es lo más importante</h3>
+            <p>
+              Que vengan a celebrar con nosotros ya es nuestro mejor regalo. Si aun así desean tener un detalle para ayudarnos en esta nueva etapa, pueden ver los datos aquí:
+            </p>
+
+            <button class="btn btn-outline btn-sm" id="toggle-gift" type="button" aria-expanded="false" aria-controls="gift-panel">
+              Ver datos de Bizum
+            </button>
+
+            <div class="gift-panel" id="gift-panel" hidden>
+              <p class="gift-label">Bizum (Aníbal)</p>
+              <p class="gift-value" id="bizum-number">640 263 014</p>
+              <button class="btn-copy" id="copy-bizum" type="button">Copiar número</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+    <section class="section rsvp-section" id="confirmar">
+      <div class="wrap narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow light">Confirmación</p>
+          <h2 class="light">¿Nos acompañan?</h2>
+          <p class="rsvp-intro">
+            Busquen su nombre en la lista y <strong>pueden añadir también a todos los integrantes de su familia o pareja</strong> que figuren en ella.
+            Para cada persona, indiquen si podrá asistir.
+          </p>
+        </div>
+
+        <form class="rsvp-form reveal" id="rsvp-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="guest-search">Buscar invitados</label>
+            <div class="combo" id="combo">
+              <input
+                id="guest-search"
+                type="text"
+                autocomplete="off"
+                placeholder="Escriban un nombre o apellido para buscar..."
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="guest-options"
+              >
+              <ul id="guest-options" class="combo-options" role="listbox" hidden></ul>
+            </div>
+            <p class="field-help">Si algún nombre no aparece en la lista, por favor avísennos directamente.</p>
+          </div>
+
+          <ul class="guest-chips" id="guest-chips" aria-live="polite"></ul>
+          <p class="guest-empty" id="guest-empty">Todavía no han añadido a ningún invitado.</p>
+
+          <div class="field">
+            <label class="field-label" for="hotel-stay">¿Tienen pensado hospedarse en el Meliá Costa Atlantis?</label>
+            <select id="hotel-stay" name="hotel">
+              <option value="No">No, no necesitamos habitación</option>
+              <option value="Sí, nos interesa tarifa especial">Sí, queremos que nos avisen para la tarifa especial</option>
+              <option value="Aún no lo sabemos">Todavía no lo sabemos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="alergias">Alergias o intolerancias alimentarias <em>(opcional)</em></label>
+            <textarea id="alergias" rows="2" maxlength="400" placeholder="Indiquen el nombre y qué alimento debemos tener en cuenta"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mensaje">Un mensaje para nosotros <em>(opcional)</em></label>
+            <textarea id="mensaje" rows="3" maxlength="600" placeholder="Cualquier cosa que quieran contarnos o una canción que no pueda faltar"></textarea>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button class="btn btn-gold-solid btn-full" id="submit-btn" type="submit">
+            Enviar confirmación
+          </button>
+        </form>
+
+        <div class="rsvp-thanks" id="rsvp-thanks" hidden tabindex="-1">
+          <img src="img/logo.png" alt="" class="thanks-logo">
+          <h3 id="thanks-title">¡Muchísimas gracias!</h3>
+          <p id="thanks-text"></p>
+          <button class="btn btn-outline-light" id="send-again" type="button">Confirmar a otras personas</button>
+        </div>
+
+        <!-- CUENTA ATRÁS FECHA LÍMITE RSVP -->
+        <div class="rsvp-deadline reveal" id="rsvp-deadline">
+          <p class="deadline-label">Fecha límite para confirmar: <strong>1 de julio de 2027</strong></p>
+          <div class="countdown countdown--small" id="rsvp-countdown" aria-label="Tiempo restante para confirmar">
+            <div class="cd-item"><b id="r-days">00</b><span>Días</span></div>
+            <div class="cd-item"><b id="r-hours">00</b><span>Horas</span></div>
+            <div class="cd-item"><b id="r-mins">00</b><span>Min</span></div>
+            <div class="cd-item"><b id="r-secs">00</b><span>Seg</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <img src="img/logo.png" alt="Monograma Aníbal y Sabina" class="footer-logo">
+      <p class="footer-names">Aníbal &amp; Sabina</p>
+      <p class="footer-date">6 de agosto de 2027 · Puerto de la Cruz, Tenerife</p>
+      <a class="footer-link" href="fotos.html">Álbum compartido de fotos</a>
+    </footer>
+
+  </main>
+
+  <script src="js/invitados.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
